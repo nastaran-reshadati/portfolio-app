@@ -1,12 +1,26 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { navItems, site } from "@/data/portfolio";
 import { cn } from "@/lib/cn";
-import { useApp } from "@/components/providers/AppProviders";
+import { useApp, type TabId } from "@/components/providers/AppProviders";
 
 export function Navbar() {
   const { t, locale, theme, tab, setTab, toggleLocale, toggleTheme } = useApp();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  function go(next: TabId) {
+    setTab(next);
+    setOpen(false);
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-secondary/20 bg-obsidian/95 backdrop-blur-md">
@@ -15,43 +29,23 @@ export function Navbar() {
         className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[80] focus:bg-forest focus:px-4 focus:py-2 focus:text-mint"
         onClick={(event) => {
           event.preventDefault();
-          setTab("home");
+          go("home");
         }}
       >
         {t.skip}
       </a>
-      <div className="section-shell flex min-h-[84px] flex-col justify-center gap-3 py-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => setTab("home")}
-            className="text-sm text-offwhite"
-            aria-label={site.name}
-          >
-            {locale === "fa" ? "فهیمه رشادتی" : site.name}
-          </button>
-          <div className="flex items-center gap-2 lg:hidden">
-            <button
-              type="button"
-              onClick={toggleLocale}
-              className="inline-flex h-10 items-center rounded-[10px] border border-secondary/35 px-3 text-sm text-offwhite"
-              aria-label={t.controls.languageAria}
-            >
-              {t.controls.language}
-            </button>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-secondary/35 text-offwhite"
-              aria-label={theme === "dark" ? t.controls.themeToLight : t.controls.themeToDark}
-            >
-              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
-          </div>
-        </div>
+      <div className="section-shell flex min-h-[72px] items-center justify-between gap-3 lg:min-h-[84px]">
+        <button
+          type="button"
+          onClick={() => go("home")}
+          className="text-sm text-offwhite"
+          aria-label={site.name}
+        >
+          {locale === "fa" ? "فهیمه رشادتی" : site.name}
+        </button>
 
         <nav
-          className="flex flex-wrap items-center justify-center gap-1 rounded-[22px] bg-forest px-2 py-1.5 lg:flex-nowrap lg:rounded-full"
+          className="hidden items-center gap-1 rounded-full bg-forest px-2 py-1.5 lg:flex"
           aria-label="Primary"
           role="tablist"
         >
@@ -63,7 +57,7 @@ export function Navbar() {
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                onClick={() => setTab(item.key)}
+                onClick={() => go(item.key)}
                 className={cn(
                   "shrink-0 rounded-full px-3.5 py-2 text-sm transition-colors",
                   selected
@@ -77,7 +71,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={toggleLocale}
@@ -94,8 +88,46 @@ export function Navbar() {
           >
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
           </button>
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-secondary/35 text-offwhite lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? t.controls.closeMenu : t.controls.openMenu}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </div>
       </div>
+
+      {open ? (
+        <nav
+          id="mobile-nav"
+          className="h-[calc(100dvh-72px)] border-t border-secondary/25 bg-obsidian px-5 py-6 lg:hidden"
+          aria-label="Mobile"
+        >
+          <div className="flex flex-col gap-2">
+            {navItems.map((item) => {
+              const selected = tab === item.key;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => go(item.key)}
+                  aria-current={selected ? "page" : undefined}
+                  className={cn(
+                    "rounded-[12px] px-4 py-3 text-start text-lg transition-colors",
+                    selected ? "bg-forest font-semibold text-mint" : "text-offwhite",
+                  )}
+                >
+                  {t.nav[item.key]}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      ) : null}
     </header>
   );
 }

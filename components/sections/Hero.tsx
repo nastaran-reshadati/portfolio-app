@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, Download, Mail } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 import { site } from "@/data/portfolio";
 import { GithubIcon, LinkedinIcon, TelegramIcon } from "@/components/graphics/SocialIcons";
 import { Button } from "@/components/ui/Button";
@@ -58,10 +58,6 @@ export function Hero() {
               {t.hero.cv}
               <Download size={16} />
             </Button>
-            <Button href="#contact" variant="ghost" onClick={() => setTab("contact")}>
-              {t.hero.contact}
-              <Mail size={16} />
-            </Button>
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -112,9 +108,6 @@ export function Hero() {
                 className="aspect-[4/5] h-auto w-full object-cover object-[center_18%]"
               />
             </div>
-            <figcaption className="mt-3 text-center text-sm text-muted">
-              {t.hero.photoCaption}
-            </figcaption>
           </figure>
         </Reveal>
       </div>

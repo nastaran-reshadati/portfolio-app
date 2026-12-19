@@ -19,6 +19,8 @@ export const content = {
       themeToDark: "Switch to dark theme",
       openMenu: "Open menu",
       closeMenu: "Close menu",
+      next: "Next",
+      previous: "Previous",
     },
     hero: {
       greeting: "Hi There 👋",
@@ -280,7 +282,7 @@ export const content = {
       title: "Education",
       degree: "Bachelor of Science in Software Engineering",
       school: "Islamic Azad University — Rasht Branch",
-      period: "2017 – 2021",
+      period: "2017 – 2020",
     },
     interests: {
       eyebrow: "06  —  Direction",
@@ -339,6 +341,8 @@ export const content = {
       themeToDark: "تغییر به تم تیره",
       openMenu: "باز کردن منو",
       closeMenu: "بستن منو",
+      next: "بعدی",
+      previous: "قبلی",
     },
     hero: {
       greeting: "سلام 👋",
@@ -600,7 +604,7 @@ export const content = {
       title: "تحصیلات",
       degree: "کارشناسی مهندسی نرم‌افزار",
       school: "دانشگاه آزاد اسلامی — واحد رشت",
-      period: "۱۳۹۶ – ۱۴۰۰",
+      period: "۱۳۹۶ – ۱۳۹۹",
     },
     interests: {
       eyebrow: "۰۶  —  مسیر پیش رو",

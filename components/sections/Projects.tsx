@@ -15,7 +15,6 @@ export function Projects() {
       <div className="section-shell">
         <Reveal>
           <SectionHeading
-            eyebrow={t.projects.eyebrow}
             title={t.projects.title}
             intro={t.projects.intro}
           />

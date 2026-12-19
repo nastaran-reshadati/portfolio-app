@@ -30,7 +30,6 @@ export function Contact() {
       <div className="section-shell max-w-3xl">
         <Reveal>
           <SectionHeading
-            eyebrow={t.contact.eyebrow}
             title={t.contact.title}
             intro={t.contact.supporting}
           />

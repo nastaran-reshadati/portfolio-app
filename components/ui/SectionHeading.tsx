@@ -1,7 +1,6 @@
 import { cn } from "@/lib/cn";
 
 type SectionHeadingProps = {
-  eyebrow: string;
   title: string;
   intro?: string;
   centered?: boolean;
@@ -14,22 +13,14 @@ function splitTitle(title: string): [string, string | null] {
   return [words.join(" "), last];
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  intro,
-  centered = false,
-}: SectionHeadingProps) {
+export function SectionHeading({ title, intro, centered = false }: SectionHeadingProps) {
   const [primary, accent] = splitTitle(title);
 
   return (
     <div className={cn("max-w-3xl", centered && "mx-auto text-center")}>
-      <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mint">
-        {eyebrow}
-      </p>
-      <h2 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+      <h2 className="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
         <span className="block text-offwhite">{primary}</span>
-        {accent ? <span className="block text-secondary">{accent}</span> : null}
+        {accent ? <span className="block text-[#F6B17A]">{accent}</span> : null}
       </h2>
       {intro ? (
         <p

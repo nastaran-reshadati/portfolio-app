@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local verification captures
 .verify
+
+.vercel
+.env*

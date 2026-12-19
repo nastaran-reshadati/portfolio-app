@@ -48,7 +48,6 @@ export function Skills() {
       <div className="section-shell">
         <Reveal>
           <SectionHeading
-            eyebrow={t.skills.eyebrow}
             title={t.skills.title}
             intro={t.skills.intro}
             centered

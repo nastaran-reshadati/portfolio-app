@@ -12,7 +12,6 @@ export function Experience() {
       <div className="section-shell">
         <Reveal>
           <SectionHeading
-            eyebrow={t.experience.eyebrow}
             title={t.experience.title}
             intro={t.experience.intro}
           />

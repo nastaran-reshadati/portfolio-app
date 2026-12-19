@@ -22,7 +22,7 @@ const lines = [
   "",
   "Education",
   "B.Sc. Software Engineering",
-  "Islamic Azad University, Rasht Branch  |  2017 - 2021",
+  "Islamic Azad University, Rasht Branch  |  2017 - 2020",
 ];
 
 function escapePdf(text) {

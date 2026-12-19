@@ -11,7 +11,7 @@ export function About() {
     <section id="about" className="scroll-mt-24 border-t border-secondary/25 bg-forest py-[72px] lg:py-28">
       <div className="section-shell">
         <Reveal>
-          <SectionHeading eyebrow={t.about.eyebrow} title={t.about.title} />
+          <SectionHeading title={t.about.title} />
         </Reveal>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">

@@ -19,7 +19,6 @@ export function Learning() {
       <div className="section-shell">
         <Reveal>
           <SectionHeading
-            eyebrow={t.learning.eyebrow}
             title={t.learning.title}
             intro={t.learning.intro}
           />
