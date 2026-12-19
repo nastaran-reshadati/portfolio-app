@@ -19,7 +19,7 @@ export function PortfolioView() {
   const ForwardArrow = locale === "fa" ? ArrowLeft : ArrowRight;
 
   return (
-    <main className="min-h-[calc(100vh-168px)]">
+    <main className="min-h-[calc(100vh-84px)]">
       {tab === "home" ? <Hero /> : null}
       {tab === "about" ? <About /> : null}
       {tab === "experience" ? <Experience /> : null}
@@ -45,11 +45,11 @@ export function PortfolioView() {
           <button
             type="button"
             onClick={() => setTab(next.key)}
-            className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-mint"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#e23d3d] px-4 py-2.5 text-sm font-bold text-white shadow-[0_10px_24px_rgba(226,61,61,0.32)] transition-transform duration-200 hover:scale-[1.03] hover:bg-[#c92f2f]"
           >
             <span>{t.controls.next}</span>
-            <span className="text-offwhite group-hover:text-mint">{t.nav[next.key]}</span>
-            <ForwardArrow size={16} className="text-mint" />
+            <span>{t.nav[next.key]}</span>
+            <ForwardArrow size={16} />
           </button>
         ) : null}
       </div>

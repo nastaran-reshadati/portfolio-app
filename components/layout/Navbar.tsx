@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { navItems, site } from "@/data/portfolio";
+import { Logo } from "@/components/graphics/Logo";
 import { cn } from "@/lib/cn";
 import { useApp, type TabId } from "@/components/providers/AppProviders";
 
 export function Navbar() {
   const { t, locale, theme, tab, setTab, toggleLocale, toggleTheme } = useApp();
   const [open, setOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -38,10 +41,10 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => go("home")}
-          className="text-sm text-offwhite"
+          className="inline-flex items-center text-mint transition-transform duration-200 hover:scale-[1.04]"
           aria-label={site.name}
         >
-          {locale === "fa" ? "فهیمه رشادتی" : site.name}
+          <Logo />
         </button>
 
         <nav
@@ -75,10 +78,21 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleLocale}
-            className="inline-flex h-10 items-center rounded-[10px] border border-secondary/35 px-3 text-sm text-offwhite transition-colors hover:border-mint hover:text-mint"
+            className="inline-flex h-10 min-w-[4.75rem] items-center justify-center overflow-hidden rounded-[10px] border border-secondary/35 px-3 text-sm text-offwhite transition-colors hover:border-mint hover:text-mint"
             aria-label={t.controls.languageAria}
           >
-            {t.controls.language}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={locale}
+                initial={reduceMotion ? false : { opacity: 0, y: 8, rotateX: -70 }}
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -8, rotateX: 70 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block"
+              >
+                {t.controls.language}
+              </motion.span>
+            </AnimatePresence>
           </button>
           <button
             type="button"

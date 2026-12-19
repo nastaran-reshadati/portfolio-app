@@ -78,6 +78,36 @@ html[lang="fa"] body {
   color: var(--foreground);
 }
 
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root) {
+  animation-name: locale-fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: locale-fade-in;
+}
+
+@keyframes locale-fade-out {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes locale-fade-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(10px);
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--mint);
   outline-offset: 3px;

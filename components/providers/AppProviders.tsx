@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 import { content, type Locale } from "@/data/content";
 import { navItems } from "@/data/portfolio";
 
@@ -40,6 +41,22 @@ function applyDocumentState(locale: Locale, theme: Theme) {
   root.classList.toggle("light", theme === "light");
   root.classList.toggle("dark", theme === "dark");
   root.dataset.theme = theme;
+}
+
+function runLocaleTransition(update: () => void) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const doc = document as Document & {
+    startViewTransition?: (callback: () => void) => void;
+  };
+
+  if (!reduceMotion && typeof doc.startViewTransition === "function") {
+    doc.startViewTransition(() => {
+      flushSync(update);
+    });
+    return;
+  }
+
+  update();
 }
 
 export function AppProviders({ children }: { children: ReactNode }) {
@@ -96,15 +113,19 @@ export function AppProviders({ children }: { children: ReactNode }) {
         window.scrollTo({ top: 0, behavior: "auto" });
       },
       setLocale: (nextLocale) => {
-        setLocaleState(nextLocale);
-        window.localStorage.setItem("fr-locale", nextLocale);
-        applyDocumentState(nextLocale, theme);
+        runLocaleTransition(() => {
+          setLocaleState(nextLocale);
+          window.localStorage.setItem("fr-locale", nextLocale);
+          applyDocumentState(nextLocale, theme);
+        });
       },
       toggleLocale: () => {
         const nextLocale = locale === "en" ? "fa" : "en";
-        setLocaleState(nextLocale);
-        window.localStorage.setItem("fr-locale", nextLocale);
-        applyDocumentState(nextLocale, theme);
+        runLocaleTransition(() => {
+          setLocaleState(nextLocale);
+          window.localStorage.setItem("fr-locale", nextLocale);
+          applyDocumentState(nextLocale, theme);
+        });
       },
       toggleTheme: () => {
         const nextTheme = theme === "dark" ? "light" : "dark";

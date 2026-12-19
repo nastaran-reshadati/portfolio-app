@@ -1,3 +1,5 @@
+/** @format */
+
 export type Locale = "en" | "fa";
 
 export const content = {
@@ -19,7 +21,7 @@ export const content = {
       themeToDark: "Switch to dark theme",
       openMenu: "Open menu",
       closeMenu: "Close menu",
-      next: "Next",
+      next: "Next page",
       previous: "Previous",
     },
     hero: {
@@ -341,25 +343,21 @@ export const content = {
       themeToDark: "تغییر به تم تیره",
       openMenu: "باز کردن منو",
       closeMenu: "بستن منو",
-      next: "بعدی",
+      next: "صفحه بعد",
       previous: "قبلی",
     },
     hero: {
       greeting: "سلام 👋",
-      kicker: "توسعه‌دهنده فرانت‌اند | مهندس نرم‌افزار",
       headline: [
         "ساخت تجربه‌های دیجیتال.",
         "فهم سیستم‌ها.",
         "مهندسی راه‌حل‌های بهتر.",
       ],
       supporting:
-        "من توسعه‌دهنده فرانت‌اند هستم و بیش از سه سال تجربه حرفه‌ای دارم. کارم بیشتر با React، Next.js و TypeScript بوده است.",
-      roles: [
-        "توسعه‌دهنده فرانت‌اند",
-        "مهندس نرم‌افزار",
-        "بیش از ۳ سال تجربه",
-      ],
-      work: "مشاهده کارها",
+        "من فهیمه رشادتی، دانش‌آموخته مهندسی نرم‌افزار هستم. مسیر حرفه‌ایم رو با دنیای فرانت‌اند شروع کردم، اما همیشه دوست داشتم فراتر از این حوزه یاد بگیرم و با دنیای بک‌اند، پایگاه داده و ساختار سیستم‌های نرم‌افزاری هم بیشتر آشنا بشم.",
+
+      roles: ["توسعه‌دهنده فرانت‌اند", "مهندس نرم‌افزار", "بیش از ۳ سال تجربه"],
+      work: "پروژه ها",
       cv: "دانلود رزومه",
       contact: "سلام کنید",
       photoAlt: "پرتره فهیمه رشادتی",
@@ -628,7 +626,7 @@ export const content = {
       phone: "موبایل",
       telegram: "تلگرام",
       connect: "ارتباط",
-      viewWork: "مشاهده کارها",
+      viewWork: "پروژه ها",
       write: "نوشتن",
       call: "تماس",
       message: "پیام",
